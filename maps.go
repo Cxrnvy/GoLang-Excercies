@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 )
-
+// estrucura map[tipodeclave]tipovalor
 func main() {
 	votos := map[string]int{
 		"deportes":    0,
@@ -12,27 +12,22 @@ func main() {
 		"musica":      0,
 	}
 
-	fmt.Println("ENCUESTA DE ACTIVIDADES")
-	fmt.Println("Opciones válidas: deportes, videojuegos, cine, musica")
-
-	votosIngresados := 0
-	for votosIngresados < 5 {
+	votosRestantes := 5
+	for votosRestantes > 0 {
 		var voto string
-		fmt.Printf("Ingrese el voto %d: ", votosIngresados+1)
+		fmt.Printf("Voto %d: ", votosRestantes)
 		fmt.Scanln(&voto)
 
 		if _, existe := votos[voto]; existe {
 			votos[voto] = votos[voto] + 1
-			votosIngresados++
+			votosRestantes--
 		} else {
-			fmt.Println("Opción incorrecta. Escriba deportes, videojuegos, cine o musica.")
+			fmt.Println("Opcion incorrecta")
 		}
 	}
 
-	fmt.Println("\nRESULTADOS")
-
 	for actividad, cantidad := range votos {
-		fmt.Printf("- %s: %d votos\n", actividad, cantidad)
+		fmt.Printf("%s: %d\n", actividad, cantidad)
 	}
 
 	var maxVotos int = -1
@@ -45,5 +40,5 @@ func main() {
 		}
 	}
 
-	fmt.Printf("\nLa actividad ganadora es: %s con %d votos\n", actividadGanadora, maxVotos)
+	fmt.Printf("Ganador: %s con %d\n", actividadGanadora, maxVotos)
 }
